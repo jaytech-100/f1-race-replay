@@ -145,38 +145,4 @@ class SettingsDialog(QDialog):
             self.settings.reset_to_defaults()
             self._load_current_settings()
 
-    def _save_settings(self):
-        """Save the settings and close the dialog."""
-        # Validate paths (basic validation - just check they're not empty)
-        cache_path = self.cache_path_edit.text().strip()
-        computed_path = self.computed_path_edit.text().strip()
-
-        if not cache_path:
-            QMessageBox.warning(
-                self,
-                "Invalid Settings",
-                "FastF1 cache location cannot be empty.",
-            )
-            return
-
-        if not computed_path:
-            QMessageBox.warning(
-                self,
-                "Invalid Settings",
-                "Computed data location cannot be empty.",
-            )
-            return
-
-        # Save settings
-        self.settings.cache_location = cache_path
-        self.settings.computed_data_location = computed_path
-        self.settings.save()
-
-        QMessageBox.information(
-            self,
-            "Settings Saved",
-            "Settings have been saved successfully.\n\n"
-            "Note: Cache location changes will take effect for new data downloads.",
-        )
-
-        self.accept()
+    
