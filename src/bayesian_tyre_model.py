@@ -72,20 +72,7 @@ class BayesianTyreDegradationModel:
     """
     Universal Bayesian state-space model for all tyre compounds with track abrasion.
     
-    State equation:
-        α_{t+1} = (1 - I_pit) * (α_t + ν * A_track) + I_pit * α_reset + η_t
-        
-    Observation equation:
-        y_t = α_t + γ * fuel_t + δ_mismatch + ε_t
-        
-    Where:
-        α_t = latent tire pace (true lap time capability)
-        ν = degradation rate (compound-specific, seconds per lap)
-        A_track = track abrasion factor (track-specific, dimensionless)
-        γ = fuel effect (seconds per kg)
-        δ_mismatch = condition-tyre mismatch penalty
-        I_pit = indicator for pit stop
-        α_reset = pace reset after pit stop
+    
     """
     
     def __init__(self, config: Optional[StateSpaceConfig] = None):
