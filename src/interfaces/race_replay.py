@@ -172,7 +172,7 @@ class F1RaceReplayWindow(arcade.Window):
         # Build KD-Tree for fast closest-point lookup
         self.track_tree = cKDTree(np.column_stack((self._ref_xs, self._ref_ys)))
 
-        # Determine track winding using the shoelace formula to ensure normals point outwards.
+       
         # A positive area indicates counter-clockwise winding (normals point Left=Inside, so we flip).
         # A negative area indicates clockwise winding (normals point Left=Outside, so we keep).
         signed_area = np.sum(self._ref_xs[:-1] * self._ref_ys[1:] - self._ref_xs[1:] * self._ref_ys[:-1])
@@ -270,7 +270,7 @@ class F1RaceReplayWindow(arcade.Window):
         seconds = int(t % 60)
         time_str = f"{hours:02}:{minutes:02}:{seconds:02}"
         
-        # Gather all race control events up to the current frame time.
+       
         # Sends the full history every broadcast so newly opened windows
         # receive all past events immediately.  The list is small (30-80
         # messages per race) and the window de-duplicates on its end.
@@ -306,8 +306,8 @@ class F1RaceReplayWindow(arcade.Window):
             }
         }
 
-        # Send every ~2s so reconnecting clients receive geometry without special handling
-        if hasattr(self, 'plot_x_ref') and int(self.frame_index) % 120 == 0:
+        # Send every ~3s so reconnecting clients receive geometry without special handling
+        if hasattr(self, 'plot_x_ref') and int(self.frame_index) % 180 == 0:
             payload["track_geometry"] = {
                 "x": self.plot_x_ref.tolist(),
                 "y": self.plot_y_ref.tolist(),
